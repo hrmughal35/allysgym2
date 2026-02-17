@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gym-black: #0a0a0a;
+  --gym-dark: #141414;
+  --gym-yellow: #facc15;
+  --gym-amber: #f59e0b;
+  --gym-orange: #ea580c;
+  --gym-fire: #f97316;
+  --gym-red: #dc2626;
+  --gym-red-dark: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--gym-black);
+  color: #fafafa;
+  min-height: 100vh;
+}
+
+/* Logo match: yellow accent */
+::selection {
+  background: var(--gym-yellow);
+  color: var(--gym-black);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gym-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gym-yellow);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gym-amber);
+}
+
+/* Accent line - yellow (logo match) */
+.accent-line,
+.accent-line-fire {
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gym-amber), var(--gym-yellow), var(--gym-amber), transparent);
+  background-size: 200% 100%;
+  animation: accent-shine 2.5s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+}
+
+@keyframes accent-shine {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+
+/* Glow - yellow */
+.text-glow,
+.text-glow-fire {
+  text-shadow: 0 0 20px rgba(250, 204, 21, 0.5), 0 0 40px rgba(250, 204, 21, 0.25);
+}
+
+/* Corner lines - yellow */
+.corner-lines::before,
+.corner-lines::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gym-yellow), transparent);
+  opacity: 0.7;
+}
+.corner-lines::before { top: 0; left: 0; }
+.corner-lines::after { bottom: 0; right: 0; transform: rotate(180deg); }
+
+/* Section line - yellow */
+.section-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gym-yellow), var(--gym-amber), transparent);
+  opacity: 0.6;
+}
+
+/* Card left-edge - yellow */
+.card-fire-edge {
+  border-left: 4px solid var(--gym-yellow);
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.08);
+}
+
+/* Button hover energy */
+.btn-energy {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-energy::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-energy:hover::after {
+  left: 100%;
+}
